@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Slayd Generator | Iskender Jalg'asbae</title>
+    <style>
+        /* DIZAYN BÓLIMI */
+        :root {
+            --main-color: #0c2461;
+            --accent-color: #1e3799;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--main-color);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--main-color);
+            outline: none;
+        }
+
+        button {
+            background: var(--main-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(30, 55, 153, 0.4);
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        .status {
+            display: none;
+            margin-top: 20px;
+            color: #2ecc71;
+            font-weight: bold;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📜 AI SLAYD GENERATOR</h1>
+        <p class="subtitle">Iskender Jalg'asbae tárepinen jaratılǵan</p>
+
+        <div class="input-group">
+            <label>Slayd Teması</label>
+            <input type="text" id="tema" placeholder="Mısalı: Arximed nızamı">
+        </div>
+
+        <div class="input-group">
+            <label>Maǵlıwmatlar</label>
+            <textarea id="data" rows="5" placeholder="Slayd ishine jazılatuǵın tekstti kiritiń..."></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>Dizayn Usılı</label>
+            <select id="style">
+                <option value="modern">Modern (Ko'k)</option>
+                <option value="dark">Dark (Qara)</option>
+                <option value="nature">Nature (Jasıl)</option>
+            </select>
+        </div>
+
+        <button onclick="startGen()">✨ GENERACIYA QILIW</button>
+
+        <div id="status" class="status">⏳ Slayd tayarlanbaqta...</div>
+
+        <div class="footer">
+            POWERED BY AI | 2026
+        </div>
+    </div>
+
+    <script>
+        function startGen() {
+            let tema = document.getElementById('tema').value;
+            let status = document.getElementById('status');
+            
+            if(tema == "") {
+                alert("Iltimas, tema kiritiń!");
+                return;
+            }
+
+            status.style.display = "block";
+            
+            // Bul jerde server bolmaǵanı ushın biz imitaciya qılamız
+            setTimeout(() => {
+                status.innerText = "✅ Slayd tayın! (Serverge jalǵanıń)";
+                alert("Slayd jaratıw ushın Python (Flask) serveri kerek. Bul tek dizayn nusqası!");
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
+
